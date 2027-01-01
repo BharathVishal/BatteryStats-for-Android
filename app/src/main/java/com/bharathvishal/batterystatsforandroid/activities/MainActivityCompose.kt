@@ -1,6 +1,6 @@
 /**
  *
- * Copyright 2018-2025 Bharath Vishal G.
+ * Copyright 2018-2027 Bharath Vishal G.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -33,7 +33,6 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
@@ -102,7 +101,8 @@ class MainActivityCompose : ComponentActivity() {
                 batteryFastChargingVal.value = Constants.STRING_EMPTY + fastChargeStatus
 
                 val tempInCelsius = temperature / 10.0f
-                val tempInFahrenheit = 9 / 5 * tempInCelsius + 32.0f
+                //temperature is in tenths of a degree C, so F = (temperature * 18 + 3200) / 100
+                val tempInFahrenheit = (temperature * 18 + 3200) / 100.0f
 
                 batteryTempVal.value =
                     Constants.STRING_EMPTY + tempInCelsius + " C / " + tempInFahrenheit + " F"
@@ -226,7 +226,7 @@ class MainActivityCompose : ComponentActivity() {
                     .fillMaxWidth()
                     .wrapContentHeight(),
                 colors = CardDefaults.cardColors(),
-                shape = RoundedCornerShape(12.dp)
+                shape = MaterialTheme.shapes.extraLarge
             ) {
                 Column(
                     modifier = Modifier
@@ -292,6 +292,7 @@ class MainActivityCompose : ComponentActivity() {
     }
 
     //Battery Info app name Text
+    @OptIn(ExperimentalMaterial3ExpressiveApi::class)
     @Composable
     fun TextHeader() {
         Text(
@@ -300,7 +301,7 @@ class MainActivityCompose : ComponentActivity() {
             modifier = Modifier
                 .padding(5.dp)
                 .fillMaxWidth(),
-            style = MaterialTheme.typography.labelLarge
+            style = MaterialTheme.typography.labelLargeEmphasized
         )
     }
 

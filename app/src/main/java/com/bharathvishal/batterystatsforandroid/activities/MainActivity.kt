@@ -1,6 +1,6 @@
 /**
  *
- * Copyright 2018-2025 Bharath Vishal G.
+ * Copyright 2018-2027 Bharath Vishal G.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -88,7 +88,8 @@ class MainActivity : AppCompatActivity() {
                 binding.txtProgressBattery.text = "$level%"
 
                 val tempInCelsius = temperature / 10.0f
-                val tempInFarheneit = 9 / 5 * tempInCelsius + 32.0f
+                //temperature is in tenths of a degree C, so F = (temperature * 18 + 3200) / 100
+                val tempInFarheneit = (temperature * 18 + 3200) / 100.0f
 
                 binding.BatteryTemp.text =
                     Constants.STRING_EMPTY + tempInCelsius + " C / " + tempInFarheneit + " F"
