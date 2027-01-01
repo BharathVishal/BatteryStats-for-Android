@@ -3,7 +3,7 @@
 </h1>
 
 # BatteryStats-for-Android
-Displays the Battery stats of an Android device using Broadcast receiver in Android Studio. Fully implemented in Jetpack compose using Material 3 dynamic theming and also has a separate implementation with xml.
+Displays the Battery stats of an Android device using Broadcast receiver in Android Studio. Fully implemented in Jetpack compose using Material 3 Expressive dynamic theming and also has a separate implementation with xml.
 
 
 ### Usage:
@@ -70,5 +70,5 @@ Android is a trademark of Google LLC.
 &nbsp;
 &nbsp;
 
-© 2018-2026. Developed by Bharath Vishal (https://github.com/BharathVishal). Logo designed by Mirza Zulfan(https://github.com/mirzazulfan).
+© 2018-2027. Developed by Bharath Vishal (https://github.com/BharathVishal). Logo designed by Mirza Zulfan(https://github.com/mirzazulfan).
 Thank you. :slightly_smiling_face:
